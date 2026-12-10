@@ -1,0 +1,5 @@
+# Archivos que agregan Windows, Google Drive y MEGA al sincronizar
+desktop.ini
+Thumbs.db
+.DS_Store
+*.tmp
