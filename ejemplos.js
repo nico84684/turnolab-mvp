@@ -18,6 +18,7 @@
       texto: csv('2026-12-11 18:00', [
         'R-0498,T-0498,2026-12-09,14:00,OSC-1,L-0977,ASIGNADO',
         ',T-0401,2026-12-09,10:00,OSC-2,L-0900,REALIZADO',
+        ',T-0402,2026-12-09,16:00,OSC-3,L-1061,ASIGNADO',
         'R-0512,T-0512,2026-12-12,11:00,OSC-2,L-1001,ASIGNADO',
         'R-0530,T-0530,2026-12-12,15:00,OSC-3,L-1080,ASIGNADO',
         'R-0520,T-0520,2026-12-13,09:00,OSC-1,L-1050,ASIGNADO',
@@ -58,13 +59,14 @@
   /**
    * Situación al 10/12 a las 19:00:
    *  R-0498  confirmado el 08/12 para el 09/12; la planilla no lo marca realizado → «sin cierre».
+ *  T-0402  turno común de L-1061 del 09/12, sin «realizado» → también «sin cierre» (D-007-G).
    *  R-0512  confirmado (R5).                    R-0520  el técnico todavía no lo asignó (R2).
    *  R-0530  su fila no trae equipo → cuarentena. R-0519  el Lab. 2 no cargó la planilla (R1).
    *  R-0523  la fila tiene otro legajo (R3).      R-0527  otro estudiante en el mismo equipo y hora (R4).
    */
   function escenario() {
     const db = TL.crearBase('2026-12-08 10:00');
-    TL.nuevoPedido(db, { id: 'R-0498', legajo: 'L-0977', lab: 'LAB-1', fecha: '2026-12-05', hora: '15:00', motivo: 'Se cayó la sesión a mitad de la práctica' });
+    TL.nuevoPedido(db, { id: 'R-0498', legajo: 'L-0977', lab: 'LAB-1', fecha: '2026-12-05', hora: '15:00', motivo: 'Se cerró la sesión de la plataforma' });
     TL.setAhora(db, '2026-12-08 18:20');
     TL.procesarCarga(db, 'LAB-1', csv('2026-12-08 18:00', ['R-0498,T-0498,2026-12-09,14:00,OSC-1,L-0977,ASIGNADO', ',T-0401,2026-12-09,10:00,OSC-2,L-0900,ASIGNADO']));
     TL.setAhora(db, '2026-12-09 18:15');
@@ -74,12 +76,12 @@
 
     TL.setAhora(db, '2026-12-10 09:10');
     const pedidos = [
-      ['R-0512', 'L-1001', 'LAB-1', '2026-12-09', '10:00', 'Se cortó la conexión de mi casa'],
-      ['R-0519', 'L-1044', 'LAB-2', '2026-12-09', '11:00', 'El osciloscopio remoto dejó de responder'],
-      ['R-0520', 'L-1050', 'LAB-1', '2026-12-09', '16:00', 'Se cortó la luz'],
-      ['R-0523', 'L-1061', 'LAB-3', '2026-12-09', '09:00', 'Perdí la sesión'],
-      ['R-0527', 'L-1072', 'LAB-3', '2026-12-09', '12:00', 'La plataforma me desconectó'],
-      ['R-0530', 'L-1080', 'LAB-1', '2026-12-09', '15:00', 'Se cortó la conexión'],
+      ['R-0512', 'L-1001', 'LAB-1', '2026-12-09', '10:00', 'Se cortó mi conexión'],
+      ['R-0519', 'L-1044', 'LAB-2', '2026-12-09', '11:00', 'El equipo del laboratorio dejó de responder'],
+      ['R-0520', 'L-1050', 'LAB-1', '2026-12-09', '16:00', 'Otro motivo'],
+      ['R-0523', 'L-1061', 'LAB-3', '2026-12-09', '09:00', 'Se cerró la sesión de la plataforma'],
+      ['R-0527', 'L-1072', 'LAB-3', '2026-12-09', '12:00', 'Se cerró la sesión de la plataforma'],
+      ['R-0530', 'L-1080', 'LAB-1', '2026-12-09', '15:00', 'Se cortó mi conexión'],
     ];
     pedidos.forEach(([id, legajo, lab, fecha, hora, motivo], i) => {
       TL.setAhora(db, TL.sumarMinutos('2026-12-10 09:10', i * 35));
@@ -90,6 +92,7 @@
     TL.procesarCarga(db, 'LAB-1', csv('2026-12-10 18:00', [
       'R-0498,T-0498,2026-12-09,14:00,OSC-1,L-0977,ASIGNADO',
       ',T-0401,2026-12-09,10:00,OSC-2,L-0900,REALIZADO',
+      ',T-0402,2026-12-09,16:00,OSC-3,L-1061,ASIGNADO',
       'R-0512,T-0512,2026-12-12,10:00,OSC-2,L-1001,ASIGNADO',
       'R-0530,T-0530,2026-12-12,15:00,,L-1080,ASIGNADO',
       ',T-0533,2026-12-12,16:00,OSC-1,L-0950,ASIGNADO',

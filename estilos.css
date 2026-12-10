@@ -175,3 +175,26 @@ button.primario:hover { filter: brightness(1.1); }
 .tabla td:nth-child(2) { white-space: nowrap; }
 .kpi { align-content: start; }
 .kpi small { min-height: 2.4em; }
+
+/* revisión externa: tablas, celular, demostración y P-14 */
+.tabla-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+.segmentos { flex-wrap: wrap; max-width: 100%; }
+.demo-nota { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--mute); }
+.demo-nota span { font: 600 10px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; border: 1px dashed var(--mute); border-radius: 4px; padding: 4px 6px; }
+.interruptor { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; font-size: 14px; background: var(--papel); border: 1px dashed var(--violeta); border-radius: 10px; padding: 14px; cursor: pointer; }
+.interruptor input { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--violeta); }
+.casos + h3, .resultado + h3 { margin-top: 18px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .barra { position: static; }
+  .reloj .ahora { width: 100%; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi b { font-size: 30px; }
+}
+/* celular: que ninguna columna se ensanche por un texto largo */
+.dos > *, .tarjeta, .interruptor span { min-width: 0; }
+.nota, .interruptor span, .tarjeta p { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .acciones, .fila { flex-wrap: wrap; }
+}
